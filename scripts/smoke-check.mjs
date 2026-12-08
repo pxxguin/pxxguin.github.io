@@ -63,9 +63,12 @@ for (const path of paths) {
 		target.push(`console: ${msg.text()} (${msg.location()?.url || "-"})`);
 	});
 	page.on("pageerror", (err) => issues.push(`pageerror: ${err}`));
+	const aborted = [];
 	page.on("requestfailed", (req) => {
-		const target = isFirstParty(req.url()) ? issues : warnings;
-		target.push(`requestfailed: ${req.url()} — ${req.failure()?.errorText}`);
+		const message = `requestfailed: ${req.url()} — ${req.failure()?.errorText}`;
+		if (!isFirstParty(req.url())) warnings.push(message);
+		else if (req.failure()?.errorText === "net::ERR_ABORTED") aborted.push(message);
+		else issues.push(message);
 	});
 
 	const url = `${BASE_URL}${path}`;
@@ -76,6 +79,14 @@ for (const path of paths) {
 		issues.push(`navigation failed: ${e}`);
 	}
 
+	// /secret/처럼 접근 권한이 없으면 다른 페이지로 보내는 경우, 이동하면서 끊긴 요청은 정상이다.
+	const finalPath = new URL(page.url()).pathname;
+	if (finalPath !== path) {
+		warnings.push(`redirected to ${finalPath} (중단된 요청 ${aborted.length}개 무시)`);
+	} else {
+		issues.push(...aborted);
+	}
+
 	if (issues.length > 0) {
 		hasFailures = true;
 		console.error(`FAIL ${path}`);
@@ -84,7 +95,7 @@ for (const path of paths) {
 		console.log(`PASS ${path}`);
 	}
 	for (const warning of warnings)
-		console.warn(`  (외부 리소스 경고) ${warning}`);
+		console.warn(`  (경고) ${warning}`);
 
 	await page.close();
 }
