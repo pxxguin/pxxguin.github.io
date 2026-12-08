@@ -160,7 +160,9 @@ jobs:
 
   deploy:
     # build Job이 성공적으로 완료된 후에만 실행
+    # PR은 빌드/점검만 하고 배포하지 않는다 (github-pages 환경 보호 규칙에 막혀 매번 실패함)
     needs: build
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages # GitHub Pages 환경 이름
       url: ${{ steps.deployment.outputs.page_url }}
