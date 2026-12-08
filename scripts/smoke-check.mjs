@@ -9,6 +9,18 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const BASE_URL = process.env.SMOKE_BASE_URL || "http://localhost:4321";
+const BASE_ORIGIN = new URL(BASE_URL).origin;
+
+// giscus(댓글이 아직 없는 페이지는 404), 외부 이미지 등 제3자 리소스 실패는
+// 사이트 자체의 문제가 아니므로 실패로 치지 않고 경고로만 출력한다.
+function isFirstParty(rawUrl) {
+	if (!rawUrl) return true;
+	try {
+		return new URL(rawUrl).origin === BASE_ORIGIN;
+	} catch {
+		return true;
+	}
+}
 
 const staticPaths = [
 	"/",
@@ -43,13 +55,17 @@ let hasFailures = false;
 for (const path of paths) {
 	const page = await browser.newPage();
 	const issues = [];
+	const warnings = [];
 
 	page.on("console", (msg) => {
-		if (msg.type() === "error") issues.push(`console: ${msg.text()}`);
+		if (msg.type() !== "error") return;
+		const target = isFirstParty(msg.location()?.url) ? issues : warnings;
+		target.push(`console: ${msg.text()} (${msg.location()?.url || "-"})`);
 	});
 	page.on("pageerror", (err) => issues.push(`pageerror: ${err}`));
 	page.on("requestfailed", (req) => {
-		issues.push(`requestfailed: ${req.url()} — ${req.failure()?.errorText}`);
+		const target = isFirstParty(req.url()) ? issues : warnings;
+		target.push(`requestfailed: ${req.url()} — ${req.failure()?.errorText}`);
 	});
 
 	const url = `${BASE_URL}${path}`;
@@ -67,6 +83,8 @@ for (const path of paths) {
 	} else {
 		console.log(`PASS ${path}`);
 	}
+	for (const warning of warnings)
+		console.warn(`  (외부 리소스 경고) ${warning}`);
 
 	await page.close();
 }
