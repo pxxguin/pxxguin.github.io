@@ -3,7 +3,6 @@
 > **Data Storyteller's Blog**  
 > MLOps, NLP, and Engineering Journeys.
 
-[![CI](https://github.com/pxxguin/pxxguin.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/pxxguin/pxxguin.github.io/actions/workflows/ci.yml)
 [![Deploy](https://github.com/pxxguin/pxxguin.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/pxxguin/pxxguin.github.io/actions/workflows/deploy.yml)
 ![License](https://img.shields.io/github/license/pxxguin/pxxguin.github.io)
 ![Astro](https://img.shields.io/badge/Astro-5.0-orange?logo=astro)
