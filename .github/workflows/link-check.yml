@@ -21,11 +21,17 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
+          # --exclude-mail은 최신 lychee에서 제거된 옵션이라(메일은 기본 제외) 실행 자체가 실패하고
+          # 빈 이슈만 만들어지던 원인이었다.
+          # /39/ 같은 포스트 간 내부 링크는 --base-url로 사이트 주소에 붙인 뒤 제외한다.
           args: >-
             --verbose --no-progress
-            --exclude-mail
+            --base-url 'https://pxxguin.dev/'
             --exclude 'localhost'
             --exclude 'pxxguin\.github\.io'
+            --exclude 'pxxguin\.dev'
+            --exclude 'oreilly\.com'
+            --exclude 'pipedream\.com'
             './src/content/**/*.md'
           format: markdown
           output: ./lychee-report.md
