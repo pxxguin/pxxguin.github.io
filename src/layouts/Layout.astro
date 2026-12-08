@@ -231,15 +231,15 @@ if (banner && typeof banner === "string" && banner.trim() !== "") {
 		@apply opacity-0 -translate-y-16
 	}
 
-	/* Inline Code Styling Override */
-	.custom-md code {
+	/* Inline Code Styling Override (pre > code, 즉 코드 블록에는 적용하지 않는다) */
+	.custom-md :not(pre) > code {
 		background-color: var(--codeblock-bg) !important;
 		color: var(--inline-code-color) !important;
 		padding: 0.125rem 0.375rem !important;
 		border-radius: 0.375rem !important;
 	}
-	.custom-md code::before,
-	.custom-md code::after {
+	.custom-md :not(pre) > code::before,
+	.custom-md :not(pre) > code::after {
 		content: none !important;
 	}
 
