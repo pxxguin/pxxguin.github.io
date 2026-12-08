@@ -12,7 +12,7 @@
 ## 📖 About
 This blog is dedicated to sharing knowledge and experiences in **Machine Learning Operations (MLOps)**, **Natural Language Processing (NLP)**, and software engineering. I aim to tell stories hidden behind data.
 
-🔗 **Live Site**: [https://pxxguin.github.io](https://pxxguin.github.io)
+🔗 **Live Site**: [https://pxxguin.dev](https://pxxguin.dev)
 
 ## 🛠️ Tech Stack
 - **Framework**: [Astro](https://astro.build) + [Svelte](https://svelte.dev)

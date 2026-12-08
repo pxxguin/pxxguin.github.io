@@ -71,7 +71,7 @@ export async function GET({ props }: APIContext) {
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid #e5e7eb; padding-top: 40px; margin-top: auto;">
                     <div style="display: flex; flex-direction: column;">
                         <span style="font-size: 28px; font-weight: bold; color: #111827;">Hong's Dev</span>
-                        <span style="font-size: 24px; color: #9ca3af; margin-top: 8px;">pxxguin.github.io</span>
+                        <span style="font-size: 24px; color: #9ca3af; margin-top: 8px;">pxxguin.dev</span>
                     </div>
                     <div style="font-size: 28px; color: #6b7280; font-weight: 500;">
                         ${date}
