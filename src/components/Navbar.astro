@@ -175,11 +175,7 @@ if (window?.swup?.hooks) {
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
 async function loadPagefind() {
     try {
-        const response = await fetch(scriptUrl, { method: 'HEAD' });
-        if (!response.ok) {
-            throw new Error(`Pagefind script not found: ${response.status}`);
-        }
-
+        // import()가 실패하면 catch로 넘어가므로 별도의 HEAD 사전 요청은 필요 없다.
         const pagefind = await import(scriptUrl);
 
         await pagefind.options({
