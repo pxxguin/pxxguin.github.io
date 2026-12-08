@@ -4,7 +4,15 @@
 // import "@fontsource/roboto/700.css";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/fonts.css";
-import "../styles/global.css";
+// 스타일 파일은 예전에 ImageWrapper의 import.meta.glob("../../**")로 우연히 로드되고 있었다.
+// 명시적으로 불러와야 ImageWrapper 사용 여부와 상관없이 적용된다.
+import "../styles/variables.styl";
+import "../styles/markdown.css";
+import "../styles/markdown-extend.styl";
+import "../styles/expressive-code.css";
+import "../styles/transition.css";
+import "../styles/scrollbar.css";
+import "../styles/photoswipe.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import CampaignPopup from "@components/misc/CampaignPopup.svelte";
