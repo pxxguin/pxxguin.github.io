@@ -1,0 +1,12 @@
+{
+	"ci": {
+		"collect": {
+			"staticDistDir": "./dist",
+			"url": [
+				"http://localhost/index.html",
+				"http://localhost/archive/index.html",
+				"http://localhost/about/index.html"
+			]
+		}
+	}
+}
