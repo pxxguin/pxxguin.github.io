@@ -23,16 +23,16 @@ jobs:
     name: Astro Check for Node.js 22
     steps:
       - name: Setup Node.js
-        # 최신 안정 버전의 actions/setup-node 사용을 권장합니다 (v4.3.0)
-        uses: actions/setup-node@v4
+        # 최신 안정 버전의 actions/setup-node 사용을 권장합니다 (v7)
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           run_install: false
 
@@ -52,15 +52,15 @@ jobs:
     name: Astro Build and Artifact Upload (for deployment)
     steps:
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22 # 단일 버전으로 고정
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           run_install: false
 
@@ -73,17 +73,17 @@ jobs:
         
       # 2. GitHub Pages 환경 설정 (배포를 위한 필수 단계)
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # 3. 빌드된 파일(dist 폴더)을 배포 아티팩트로 업로드
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist # Astro의 기본 출력 폴더
 
       # 4. lighthouse/smoke-test job이 재빌드 없이 재사용할 수 있도록 dist를 일반 아티팩트로도 업로드
       - name: Upload dist for downstream jobs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: ./dist
@@ -97,16 +97,16 @@ jobs:
     continue-on-error: true
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download dist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: ./dist
 
       - name: Run Lighthouse CI
-        uses: treosh/lighthouse-ci-action@v11
+        uses: treosh/lighthouse-ci-action@v12
         with:
           # staticDistDir는 액션 입력이 아니라 LHCI 설정 파일에서 지정해야 한다
           configPath: ./.lighthouserc.json
@@ -121,15 +121,15 @@ jobs:
     continue-on-error: true
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           run_install: false
 
@@ -140,7 +140,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Download dist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: ./dist
@@ -167,4 +167,4 @@ jobs:
       # 4. 업로드된 아티팩트를 Pages 서버에 배포
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
