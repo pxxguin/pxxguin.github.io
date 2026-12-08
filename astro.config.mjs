@@ -81,6 +81,11 @@ export default defineConfig({
 					shellsession: {
 						showLineNumbers: false,
 					},
+					// 실행 결과나 언어 없는 블록에는 줄 번호가 어울리지 않는다.
+					// 언어를 안 적은 블록은 language가 빈 문자열이라 끝의 ","로 ""도 매칭시킨다.
+					"text,txt,plaintext,": {
+						showLineNumbers: false,
+					},
 				},
 			},
 			styleOverrides: {

@@ -30,6 +30,10 @@ export function pluginLanguageBadge() {
         opacity: 0;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
       }
+      /* 언어를 안 적은 블록에 PLAINTEXT 배지는 의미가 없다 */
+      [data-language="plaintext"]::before {
+        display: none;
+      }
       .frame:not(.has-title):not(.is-terminal) {
         @media (hover: none) {
           & [data-language]::before {
