@@ -103,7 +103,6 @@ export async function GET({ props }: APIContext) {
 
 	const png = await sharp(Buffer.from(svg)).png().toBuffer();
 
-	// @ts-expect-error
 	return new Response(png, {
 		headers: {
 			"Content-Type": "image/png",
