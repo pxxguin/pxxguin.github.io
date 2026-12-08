@@ -70,29 +70,6 @@ export const navBarConfig: NavBarConfig = {
 			],
 		},
 		{
-			name: "Backend",
-			categories: [
-				{
-					name: "Language",
-					links: [
-						{
-							name: "Python",
-							url: "/archive/?category=Python",
-						},
-					],
-				},
-				{
-					name: "Framework",
-					links: [
-						{
-							name: "FastAPI",
-							url: "/archive/?category=MLOps",
-						},
-					],
-				},
-			],
-		},
-		{
 			name: "Infra",
 			categories: [
 				{
