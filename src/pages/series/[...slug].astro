@@ -5,7 +5,9 @@ import { getPostUrl } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 
 export async function getStaticPaths() {
-	const series = await getCollection("series");
+	const series = await getCollection("series", ({ data }) =>
+		import.meta.env.PROD ? data.draft !== true : true,
+	);
 	return series.map((s) => ({
 		params: { slug: s.id.replace(/\.md$/, "") },
 		props: { series: s },
@@ -15,7 +17,9 @@ export async function getStaticPaths() {
 const { series } = Astro.props;
 const seriesId = series.id.replace(/\.md$/, "");
 
-const allPosts = await getCollection("posts");
+const allPosts = await getCollection("posts", ({ data }) =>
+	import.meta.env.PROD ? data.draft !== true : true,
+);
 const seriesPosts = allPosts
 	.filter((post) => post.data.series === seriesId)
 	.sort((a, b) => (a.data.seriesOrder || 999) - (b.data.seriesOrder || 999));

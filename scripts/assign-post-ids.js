@@ -25,6 +25,10 @@ function assignPostIds() {
 	files.forEach((file) => {
 		const content = fs.readFileSync(file, "utf8");
 		const parsed = matter(content);
+		if (parsed.data.draft === true && !parsed.data.postId) {
+			// draft 글은 공개될 때 번호를 받는다 (템플릿이 번호를 차지하지 않도록)
+			return;
+		}
 		if (parsed.data.postId) {
 			if (typeof parsed.data.postId === "number") {
 				maxId = Math.max(maxId, parsed.data.postId);

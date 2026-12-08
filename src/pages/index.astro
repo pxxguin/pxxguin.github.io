@@ -17,10 +17,14 @@ const sortedPosts = await getSortedPosts();
 const latestPosts = sortedPosts.slice(0, 4);
 
 // Series Logic — load from series collection for full metadata
-const seriesCollection = await getCollection("series");
+const seriesCollection = await getCollection("series", ({ data }) =>
+	import.meta.env.PROD ? data.draft !== true : true,
+);
 seriesCollection.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-const allPosts = await getCollection("posts");
+const allPosts = await getCollection("posts", ({ data }) =>
+	import.meta.env.PROD ? data.draft !== true : true,
+);
 
 // Hash color functions for tags
 function hashStringToColor(str: string) {

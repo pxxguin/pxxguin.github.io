@@ -3,8 +3,12 @@ import { getCollection } from "astro:content";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { Icon } from "astro-icon/components";
 
-const series = await getCollection("series");
-const allPosts = await getCollection("posts");
+const series = await getCollection("series", ({ data }) =>
+	import.meta.env.PROD ? data.draft !== true : true,
+);
+const allPosts = await getCollection("posts", ({ data }) =>
+	import.meta.env.PROD ? data.draft !== true : true,
+);
 
 // Sort series by title for now, or you could add a 'date' or 'order' field to the schema
 series.sort((a, b) => a.data.title.localeCompare(b.data.title));

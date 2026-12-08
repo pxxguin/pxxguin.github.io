@@ -36,6 +36,7 @@ const seriesCollection = defineCollection({
 		description: z.string().optional(),
 		image: z.string().optional(),
 		status: z.enum(["ongoing", "completed"]).default("ongoing"),
+		draft: z.boolean().optional().default(false),
 		tags: z.array(z.string()).optional().default([]),
 	}),
 });
