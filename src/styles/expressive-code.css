@@ -16,18 +16,20 @@
         .header {
             padding-inline-start: 4.75rem;
 
+            /* Expressive Code 기본 점 아이콘(마스크 이미지)이 우선 적용되면서 그림자만 남아
+               점이 잘린 모양으로 보였다. 크기·모양·마스크를 확실히 덮어쓴다. */
             &::before {
-                top: 50%;
-                left: 1.1rem;
-                width: 0.7rem;
-                height: 0.7rem;
-                border-radius: 50%;
-                background-color: #ff5f56;
-                box-shadow: 1.15rem 0 0 #ffbd2e, 2.3rem 0 0 #27c93f;
-                mask-image: none;
-                -webkit-mask-image: none;
-                opacity: 1;
-                transform: translateY(-50%);
+                top: 50% !important;
+                left: 1.1rem !important;
+                width: 0.7rem !important;
+                height: 0.7rem !important;
+                border-radius: 50% !important;
+                background-color: #ff5f56 !important;
+                box-shadow: 1.15rem 0 0 #ffbd2e, 2.3rem 0 0 #27c93f !important;
+                mask-image: none !important;
+                -webkit-mask-image: none !important;
+                opacity: 1 !important;
+                transform: translateY(-50%) !important;
             }
 
             .title {
@@ -47,6 +49,7 @@
             align-items: baseline;
             padding-inline-start: 1.5rem;
             white-space: nowrap;
+            padding-inline-end: 0.6em;
             user-select: none;
             border-right: none !important;
 
@@ -57,6 +60,12 @@
             .term-sep {
                 color: #6272a4;
             }
+        }
+
+        /* 프롬프트와 명령 사이의 줄 번호 구분선을 없애 한 줄로 이어지게 한다 */
+        .ec-line .code {
+            border-inline-start: none !important;
+            padding-inline-start: 0 !important;
         }
     }
 
